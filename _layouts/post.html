@@ -3,30 +3,25 @@ layout: default
 ---
 {%- assign main_cat = page.categories | first -%}
 {%- capture rt -%}{% include reading-time.html content=content %}{%- endcapture -%}
-<div class="container post-container">
-  <nav class="breadcrumb" aria-label="현재 위치">
-    <ol>
-      <li><a href="{{ '/' | relative_url }}">홈</a></li>
-      {% if main_cat %}<li><a href="{{ '/categories/' | relative_url }}#{{ main_cat | slugify: 'raw' }}">{{ main_cat }}</a></li>{% endif %}
-      <li aria-current="page">{{ page.title }}</li>
-    </ol>
-  </nav>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"홈","item":"{{ '/' | absolute_url }}"}{% if main_cat %},
-    {"@type":"ListItem","position":2,"name":{{ main_cat | jsonify }},"item":"{{ '/categories/' | absolute_url }}#{{ main_cat | slugify: 'raw' }}"}{% endif %},
-    {"@type":"ListItem","position":{% if main_cat %}3{% else %}2{% endif %},"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}
-  ]}
-  </script>
-
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"홈","item":"{{ '/' | absolute_url }}"}{% if main_cat %},
+  {"@type":"ListItem","position":2,"name":{{ main_cat | jsonify }},"item":"{{ '/categories/' | absolute_url }}#{{ main_cat | slugify: 'raw' }}"}{% endif %},
+  {"@type":"ListItem","position":{% if main_cat %}3{% else %}2{% endif %},"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}
+]}
+</script>
+<div class="wrap post-wrap">
   <article class="post">
-    <header class="post-header">
-      <div class="post-header-bg" aria-hidden="true"></div>
-      {% if main_cat %}<p class="eyebrow"><a class="chip" href="{{ '/categories/' | relative_url }}#{{ main_cat | slugify: 'raw' }}">{{ main_cat }}</a></p>{% endif %}
+    <header class="article-head">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <ol>
+          <li><a href="{{ '/' | relative_url }}">홈</a></li>
+          {% if main_cat %}<li><a href="{{ '/categories/' | relative_url }}#{{ main_cat | slugify: 'raw' }}">{{ main_cat }}</a></li>{% endif %}
+        </ol>
+      </nav>
       <h1>{{ page.title }}</h1>
       {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-      <p class="post-meta">
-        <span class="author">{{ site.author.name }}</span>
+      <p class="meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
         {% if page.last_modified_at %}<span>수정 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%Y년 %-m월 %-d일' }}</time></span>{% endif %}
         <span>{{ rt }}분 읽기</span>
@@ -35,10 +30,8 @@ layout: default
 
     <div class="post-body">
       <aside class="toc" aria-labelledby="toc-title" hidden>
-        <details open>
-          <summary id="toc-title">목차</summary>
-          <ol></ol>
-        </details>
+        <p id="toc-title">목차</p>
+        <ol></ol>
       </aside>
       <div class="prose">
 {{ content }}
@@ -47,37 +40,30 @@ layout: default
 
     <footer class="post-footer">
       {% if page.tags.size > 0 %}
-      <ul class="tag-list" aria-label="태그">
-        {% for t in page.tags %}<li><a class="tag" href="{{ '/tags/' | relative_url }}#{{ t | slugify: 'raw' }}" rel="tag">#{{ t }}</a></li>{% endfor %}
+      <ul class="tags" aria-label="태그">
+        {% for t in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ t | slugify: 'raw' }}" rel="tag">#{{ t }}</a></li>{% endfor %}
       </ul>
       {% endif %}
-      <section class="author-box" aria-label="글쓴이">
-        <span class="brand-mark" aria-hidden="true">N</span>
-        <div>
-          <p class="author-name">{{ site.author.name }}</p>
-          <p>Claude를 비롯한 AI 도구를 직접 써 보며 배운 것을 기록합니다. <a href="{{ '/about/' | relative_url }}">블로그 소개 보기</a></p>
-        </div>
-      </section>
+      <p class="byline"><strong>{{ site.author.name }}</strong> · Claude를 비롯한 AI 도구를 직접 써 보며 배운 것을 기록합니다. <a href="{{ '/#roadmap' | relative_url }}">학습 로드맵 보기 →</a></p>
     </footer>
+
+    {%- assign related = site.posts | where_exp: "p", "p.url != page.url" -%}
+    {%- if main_cat -%}{%- assign related = related | where_exp: "p", "p.categories contains main_cat" -%}{%- endif -%}
+    {% if related.size > 0 or page.previous or page.next %}
+    <nav class="more" aria-label="다른 글">
+      {% if related.size > 0 %}
+      <h2>함께 읽기</h2>
+      <ul>
+        {% for p in related limit: 3 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+      <p class="prevnext">
+        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev">← {{ page.previous.title }}</a>{% endif %}
+        {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next">{{ page.next.title }} →</a>{% endif %}
+      </p>
+    </nav>
+    {% endif %}
   </article>
-
-  {%- assign related = site.posts | where_exp: "p", "p.url != page.url" -%}
-  {%- if main_cat -%}{%- assign related = related | where_exp: "p", "p.categories contains main_cat" -%}{%- endif -%}
-  {% if related.size > 0 %}
-  <section class="related" aria-labelledby="related-title">
-    <h2 id="related-title">같은 주제의 글</h2>
-    <ul class="card-grid">
-      {% for p in related limit: 3 %}
-      <li class="card"><a href="{{ p.url | relative_url }}"><span class="card-date">{{ p.date | date: '%Y.%m.%d' }}</span><strong>{{ p.title }}</strong></a></li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-
-  <nav class="post-nav" aria-label="이전 글과 다음 글">
-    {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}" rel="prev"><span>← 이전 글</span>{{ page.previous.title }}</a>{% endif %}
-    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}" rel="next"><span>다음 글 →</span>{{ page.next.title }}</a>{% endif %}
-  </nav>
 </div>
 <script>
 (function () {
@@ -89,7 +75,6 @@ layout: default
     a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li);
   });
   toc.hidden = false;
-  if (window.matchMedia('(max-width: 1099px)').matches) toc.querySelector('details').open = false;
   if ('IntersectionObserver' in window) {
     var links = ol.querySelectorAll('a');
     var io = new IntersectionObserver(function (es) {
