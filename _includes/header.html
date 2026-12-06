@@ -1,16 +1,18 @@
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 홈">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">NEWERA<span class="brand-dot">.</span></span>
-      <span class="brand-tag">{{ site.tagline }}</span>
-    </a>
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 홈"><span class="brand-orb" aria-hidden="true"></span>NEWERA <span class="brand-sub">AI 공부 노트</span></a>
+    <form class="site-search" action="{{ '/search/' | relative_url }}" method="get" role="search">
+      <label class="sr-only" for="header-q">글 검색</label>
+      <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="header-q" type="search" name="q" placeholder="글 검색" autocomplete="off">
+    </form>
     <nav class="site-nav" aria-label="주요 메뉴">
       <ul>
-        <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>글</a></li>
+        <li><a href="{{ '/series/' | relative_url }}"{% if page.url == '/series/' %} aria-current="page"{% endif %}>학습 시리즈</a></li>
         <li><a href="{{ '/categories/' | relative_url }}"{% if page.url == '/categories/' %} aria-current="page"{% endif %}>카테고리</a></li>
-        <li><a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>태그</a></li>
         <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a></li>
+        <li class="nav-search"><a href="{{ '/search/' | relative_url }}" aria-label="검색"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></li>
+        <li><a class="btn-sub" href="{{ '/feed.xml' | relative_url }}">구독하기</a></li>
       </ul>
     </nav>
   </div>

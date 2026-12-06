@@ -4,6 +4,8 @@ description: "Claude Code의 프로젝트를 처음 만들어 보고 정리한 �
 date: 2026-12-06 22:00:00 +0900
 categories: [Claude]
 tags: [Claude, Claude Code, 프로젝트, 컨텍스트, GitHub, 입문]
+series: start
+pick: true
 ---
 
 오늘 처음으로 Claude에서 **프로젝트**를 만들었습니다. 만들자마자 세 가지가 궁금해졌습니다.
