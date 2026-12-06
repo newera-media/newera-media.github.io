@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-header">
+    {% if page.categories.size > 0 %}
+    <p class="post-cats">
+      {% for c in page.categories %}<a href="{{ '/categories/' | relative_url }}#{{ c | slugify: 'raw' }}">{{ c }}</a>{% endfor %}
+    </p>
+    {% endif %}
+    <h1 itemprop="headline">{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
+      {% if page.last_modified_at %} · 수정 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%Y년 %-m월 %-d일' }}</time>{% endif %}
+      · {{ site.author.name }}
+      {% assign words = content | strip_html | size %}· 약 {{ words | divided_by: 800 | plus: 1 }}분 읽기
+    </p>
+  </header>
+
+  <div class="prose" itemprop="articleBody">
+{{ content }}
+  </div>
+
+  {% if page.tags.size > 0 %}
+  <footer class="post-tags">
+    {% for t in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ t | slugify: 'raw' }}">#{{ t }}</a>{% endfor %}
+  </footer>
+  {% endif %}
+
+  <nav class="post-nav" aria-label="이전 글과 다음 글">
+    {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>

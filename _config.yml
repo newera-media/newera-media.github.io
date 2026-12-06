@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────
+# 사이트 기본 정보
+# ─────────────────────────────────────────────
+title: 뉴에라 미디어
+tagline: AI 공부 노트
+description: >-
+  AI 시대에서 살아남기 위한 필수 활용 가이드. Claude를 비롯한 AI 도구의 기능과
+  활용법을 직접 써 보며 배운 내용을 기록합니다.
+lang: ko-KR
+locale: ko_KR
+timezone: Asia/Seoul
+
+# 개인 도메인을 연결하면 url만 바꾸고 저장소 루트에 CNAME 파일을 추가하세요.
+url: "https://newera-media.github.io"
+baseurl: ""
+
+author:
+  name: 뉴에라 미디어
+  # 연락처 이메일. 비워 두면 연락처 페이지에 표시되지 않습니다.
+  email: ""
+
+github_username: newera-media
+
+# Google AdSense 게시자 ID (예: ca-pub-1234567890123456).
+# 승인 신청 시 받은 값을 넣으면 모든 페이지 <head>에 AdSense 코드가 들어갑니다.
+google_adsense: ""
+
+# Google Search Console 소유권 확인 메타 태그 값(선택)
+webmaster_verifications:
+  google: ""
+
+# ─────────────────────────────────────────────
+# 빌드 설정 (GitHub Pages 기본 빌드와 호환)
+# ─────────────────────────────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
