@@ -1,14 +1,17 @@
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 홈">
       <span class="brand-mark" aria-hidden="true">N</span>
-      <span class="brand-text">{{ site.title }}<small>{{ site.tagline }}</small></span>
+      <span class="brand-name">{{ site.title }}</span>
+      <span class="brand-tag">{{ site.tagline }}</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>글 목록</a>
-      <a href="{{ '/categories/' | relative_url }}"{% if page.url == '/categories/' %} aria-current="page"{% endif %}>카테고리</a>
-      <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>태그</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
+      <ul>
+        <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>글</a></li>
+        <li><a href="{{ '/categories/' | relative_url }}"{% if page.url == '/categories/' %} aria-current="page"{% endif %}>카테고리</a></li>
+        <li><a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>태그</a></li>
+        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a></li>
+      </ul>
     </nav>
   </div>
 </header>

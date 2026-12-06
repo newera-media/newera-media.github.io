@@ -2,22 +2,38 @@
 layout: default
 title: AI 공부 노트
 ---
-<section class="hero">
-  <h1>{{ site.title }}</h1>
-  <p>{{ site.description }}</p>
-</section>
+<div class="container">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 매일 조금씩, 직접 써 보고 기록합니다</p>
+    <h1 id="hero-title">AI 시대, <mark>직접 써 보는</mark><br>공부 노트</h1>
+    <p class="hero-desc">{{ site.description }}</p>
+    <ul class="hero-stats" aria-label="블로그 현황">
+      <li><strong>{{ site.posts.size }}</strong> 편의 글</li>
+      <li><strong>{{ site.categories.size }}</strong> 개 카테고리</li>
+      <li><strong>{{ site.tags.size }}</strong> 개 태그</li>
+    </ul>
+  </section>
 
-<section class="post-list" aria-label="최근 글">
-  {% for post in site.posts %}
-  <article class="post-card">
-    <p class="post-card-meta">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-      {% for c in post.categories %}<span class="cat">{{ c }}</span>{% endfor %}
-    </p>
-    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-    <p>{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</p>
-  </article>
-  {% else %}
-  <p>아직 글이 없습니다.</p>
-  {% endfor %}
-</section>
+  <section class="latest" aria-labelledby="latest-title">
+    <h2 id="latest-title" class="section-title">최신 글</h2>
+    {% if site.posts.size == 0 %}<p>아직 글이 없습니다.</p>{% endif %}
+    <ol class="post-grid">
+      {% for post in site.posts %}
+      {%- assign cat = post.categories | first -%}
+      {%- capture rt -%}{% include reading-time.html content=post.content %}{%- endcapture -%}
+      <li>
+        <article class="post-card{% if forloop.first %} featured{% endif %}">
+          <p class="post-card-meta">
+            {% if cat %}<span class="chip">{{ cat }}</span>{% endif %}
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+            <span>{{ rt }}분 읽기</span>
+          </p>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p class="post-card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 150 }}</p>
+          <span class="read-more" aria-hidden="true">읽기 →</span>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
