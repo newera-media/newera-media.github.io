@@ -38,7 +38,6 @@ bundle exec jekyll serve
 
 | 파일 | 홈 화면에서 바뀌는 곳 |
 | --- | --- |
-| `_data/now.yml` | 상단 "NOW LEARNING" 카드(지금 공부 중인 주제) |
-| `_data/roadmap.yml` | "학습 로드맵" 단계와 상태(done·doing·next·planned), 관련 글 주소 |
+| `_data/roadmap.yml` | 상단 "무엇을 하고 싶으세요?" 카드와 "AI 학습 로드맵"의 단계·강의 목록. 강의 글을 올리면 `post`에 주소를 넣으면 "곧 공개"가 "읽기"로 바뀜 |
 
-"공부 기록" 달력과 "최신 글", 전광판은 `_posts`의 글로 자동으로 채워집니다.
+"최신 글"과 전광판은 `_posts`의 글로 자동으로 채워집니다.
