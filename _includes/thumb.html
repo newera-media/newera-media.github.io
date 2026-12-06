@@ -1,5 +1,5 @@
 {%- assign tseries = site.data.roadmap | where: "id", include.post.series | first -%}
-<div class="thumb th{{ include.post.date | date: '%-d' | modulo: 4 }}" aria-hidden="true">
-  <span class="thumb-glyph">✦</span>
+<div class="thumb" aria-hidden="true">
+  <div class="thumb-art th{{ include.post.date | date: '%-d' | modulo: 4 }}"><span class="thumb-glyph">✦</span></div>
   {% if tseries %}<span class="thumb-label">{{ tseries.level }}</span>{% endif %}
 </div>
