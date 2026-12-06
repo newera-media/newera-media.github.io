@@ -1,0 +1,17 @@
+---
+layout: page
+title: 카테고리
+permalink: /categories/
+description: 주제별로 모아 본 글 목록입니다.
+---
+{% assign cats = site.categories | sort %}
+{% for cat in cats %}
+<section class="group">
+  <h2 id="{{ cat[0] | slugify: 'raw' }}">{{ cat[0] }} <small>{{ cat[1].size }}</small></h2>
+  <ul class="group-list">
+    {% for post in cat[1] %}
+    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
