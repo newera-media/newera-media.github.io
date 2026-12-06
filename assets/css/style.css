@@ -91,8 +91,8 @@ main { min-height: 60vh; }
 .featured h2 a { color: var(--ink); }
 .featured h2 a:hover { text-decoration: none; color: var(--accent); }
 .featured-text > p:last-child { margin: 0; color: var(--ink-2); font-size: 16.5px; line-height: 1.7; }
-.featured-thumb { display: block; transition: transform .25s ease; }
-.featured-thumb:hover { transform: translateY(-3px); }
+.featured-thumb, .row-thumb { display: block; }
+.featured-thumb:hover, .row-thumb:hover { text-decoration: none; }
 .featured .thumb { border-radius: 20px; }
 .featured-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
 .featured-dots { display: flex; gap: 8px; }

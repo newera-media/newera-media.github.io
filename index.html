@@ -88,7 +88,7 @@ title: AI 공부 노트
               <p class="clamp-2">{{ post.description | default: post.excerpt | strip_html | strip_newlines }}</p>
               <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
             </div>
-            {% include thumb.html post=post %}
+            <a class="row-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include thumb.html post=post %}</a>
           </article>
         </li>
         {% endfor %}
