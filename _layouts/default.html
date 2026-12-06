@@ -10,5 +10,18 @@
 {{ content }}
 </main>
 {% include footer.html %}
+<button type="button" class="to-top" aria-label="맨 위로 이동"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function () {
+  var b = document.querySelector('.to-top'), on = false;
+  function check() { var s = window.scrollY > 480; if (s !== on) { on = s; b.classList.toggle('show', s); } }
+  window.addEventListener('scroll', check, { passive: true }); check();
+  b.addEventListener('click', function () {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var skip = document.querySelector('.skip-link'); if (skip) skip.blur();
+  });
+})();
+</script>
 </body>
 </html>
