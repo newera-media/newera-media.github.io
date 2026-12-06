@@ -2,21 +2,41 @@
 layout: default
 title: AI 공부 노트
 ---
+{%- assign roadmap = site.data.roadmap -%}
+{%- assign done_steps = roadmap | where: "status", "done" -%}
+{%- assign now = site.data.now -%}
+{%- assign pct = done_steps.size | times: 100 | divided_by: roadmap.size -%}
+{%- assign first_post = site.posts | last -%}
 <div class="container">
+
+  <!-- 1. 히어로: 블로그 소개 + 지금 공부 중 -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
-    <div class="hero-content">
-      <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>AI STUDY NOTES · SINCE 2026</p>
-      <h1 id="hero-title"><span class="hero-en">Learn AI<br>by doing.</span><span class="hero-ko">직접 써 보고 기록하는 AI 공부 노트</span></h1>
-      <p class="hero-desc">{{ site.description }}</p>
-      <ul class="hero-stats" aria-label="블로그 현황">
-        <li><strong>{{ site.posts.size }}</strong> 글</li>
-        <li><strong>{{ site.categories.size }}</strong> 카테고리</li>
-        <li><strong>{{ site.tags.size }}</strong> 태그</li>
-      </ul>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>AI STUDY NOTES · SINCE 2026</p>
+        <h1 id="hero-title"><span class="hero-en">Learn AI<br>by doing.</span><span class="hero-ko">직접 써 보고 기록하는 AI 공부 노트</span></h1>
+        <p class="hero-desc">{{ site.description }}</p>
+        <p class="hero-cta">
+          <a class="btn btn-ink" href="#start-here">처음이라면 여기부터</a>
+          <a class="btn btn-glass" href="#roadmap">학습 로드맵 보기</a>
+        </p>
+      </div>
+      {% if now %}
+      <aside class="now-card" aria-labelledby="now-title">
+        <p class="now-label"><span class="pulse" aria-hidden="true"></span>NOW LEARNING</p>
+        <h2 id="now-title" class="now-title">{{ now.title }}</h2>
+        <p class="now-summary">{{ now.summary }}</p>
+        <div class="progress" role="img" aria-label="로드맵 {{ roadmap.size }}단계 중 {{ done_steps.size }}단계 완료">
+          <span style="width: {{ pct }}%"></span>
+        </div>
+        <p class="now-meta"><span>로드맵 {{ done_steps.size }}/{{ roadmap.size }} 완료</span><time datetime="{{ now.updated | date: '%Y-%m-%d' }}">{{ now.updated | date: '%Y.%m.%d' }} 업데이트</time></p>
+      </aside>
+      {% endif %}
     </div>
   </section>
 
+  <!-- 2. 전광판: 최신 글 -->
   {%- assign ticker_posts = site.posts | slice: 0, 5 -%}
   {%- if ticker_posts.size < 3 -%}{%- assign reps = 3 -%}{%- else -%}{%- assign reps = 1 -%}{%- endif -%}
   {% if ticker_posts.size > 0 %}
@@ -35,14 +55,84 @@ title: AI 공부 노트
   </section>
   {% endif %}
 
-  <section class="latest" aria-labelledby="latest-title">
-    <div class="section-head">
-      <h2 id="latest-title">최신 글</h2>
-      <a class="section-link" href="{{ '/categories/' | relative_url }}">카테고리별로 보기 →</a>
+  <!-- 3. 처음 오셨나요 -->
+  <section class="block" id="start-here" aria-labelledby="start-title">
+    <header class="block-head">
+      <p class="block-kicker">START HERE</p>
+      <h2 id="start-title">처음 오셨나요? 이 순서로 둘러보세요</h2>
+    </header>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">01</span>
+        <h3><a href="{{ '/about/' | relative_url }}">이 블로그는 이렇게 씁니다</a></h3>
+        <p>무엇을 공부하고, 어떤 원칙으로 기록하는지 먼저 소개합니다.</p>
+      </li>
+      {% if first_post %}
+      <li class="step">
+        <span class="step-num" aria-hidden="true">02</span>
+        <h3><a href="{{ first_post.url | relative_url }}">첫 글부터 읽기</a></h3>
+        <p>{{ first_post.title }}</p>
+      </li>
+      {% endif %}
+      <li class="step">
+        <span class="step-num" aria-hidden="true">03</span>
+        <h3><a href="#roadmap">로드맵 따라가기</a></h3>
+        <p>입문부터 활용까지, 공부하는 순서대로 글이 쌓입니다.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 4. 학습 로드맵 -->
+  <section class="block" id="roadmap" aria-labelledby="roadmap-title">
+    <header class="block-head">
+      <p class="block-kicker">ROADMAP</p>
+      <h2 id="roadmap-title">학습 로드맵</h2>
+      <p class="block-desc">공부할 순서를 미리 정해 두고, 끝난 단계마다 정리한 글을 연결합니다.</p>
+    </header>
+    <ol class="roadmap">
+      {% for step in roadmap %}
+      <li class="rm-step rm-{{ step.status }}">
+        <span class="rm-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+        <div class="rm-body">
+          <p class="rm-status">{% case step.status %}{% when 'done' %}완료{% when 'doing' %}공부 중{% when 'next' %}다음 차례{% else %}예정{% endcase %}</p>
+          <h3>{% if step.post %}<a href="{{ step.post | relative_url }}">{{ step.title }}</a>{% else %}{{ step.title }}{% endif %}</h3>
+          <p>{{ step.desc }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <!-- 5. 공부 기록 잔디 -->
+  <section class="block" id="log" aria-labelledby="log-title">
+    <div class="log-panel">
+      <header class="block-head">
+        <p class="block-kicker">STUDY LOG</p>
+        <h2 id="log-title">공부 기록</h2>
+        <p class="block-desc">글을 올린 날마다 칸이 채워집니다. 최근 26주(약 반년) 동안의 기록이에요.</p>
+      </header>
+      <ul class="log-stats">
+        <li><strong>{{ site.posts.size }}</strong><span>쓴 글</span></li>
+        <li><strong>{{ done_steps.size }}</strong><span>마친 단계</span></li>
+        <li><strong data-streak>–</strong><span>연속 기록(주)</span></li>
+      </ul>
+      <div class="heatmap" data-dates="{% for p in site.posts %}{{ p.date | date: '%Y-%m-%d' }}{% unless forloop.last %},{% endunless %}{% endfor %}" role="img" aria-label="최근 26주 동안 글을 올린 날을 표시한 달력"></div>
+      <p class="heatmap-legend" aria-hidden="true"><span>쉼</span><i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><span>기록</span></p>
     </div>
+  </section>
+
+  <!-- 6. 최신 글 -->
+  <section class="block latest" aria-labelledby="latest-title">
+    <header class="block-head row">
+      <div>
+        <p class="block-kicker">LATEST</p>
+        <h2 id="latest-title">최신 글</h2>
+      </div>
+      <a class="section-link" href="{{ '/categories/' | relative_url }}">전체 글 보기 →</a>
+    </header>
     {% if site.posts.size == 0 %}<p>아직 글이 없습니다.</p>{% endif %}
     <ol class="post-grid">
-      {% for post in site.posts %}
+      {% for post in site.posts limit: 7 %}
       {%- assign cat = post.categories | first -%}
       {%- capture rt -%}{% include reading-time.html content=post.content %}{%- endcapture -%}
       {%- assign num = site.posts.size | minus: forloop.index0 -%}
@@ -63,4 +153,49 @@ title: AI 공부 노트
       {% endfor %}
     </ol>
   </section>
+
+  <!-- 7. 주제별 둘러보기 -->
+  <section class="block" aria-labelledby="topics-title">
+    <header class="block-head">
+      <p class="block-kicker">TOPICS</p>
+      <h2 id="topics-title">주제별로 둘러보기</h2>
+    </header>
+    <div class="topics">
+      <ul class="chip-list" aria-label="카테고리">
+        {% assign cats = site.categories | sort %}
+        {% for c in cats %}<li><a class="chip chip-lg" href="{{ '/categories/' | relative_url }}#{{ c[0] | slugify: 'raw' }}">{{ c[0] }} · {{ c[1].size }}</a></li>{% endfor %}
+      </ul>
+      <ul class="tag-list" aria-label="태그">
+        {% assign tags = site.tags | sort %}
+        {% for t in tags %}<li><a class="tag" href="{{ '/tags/' | relative_url }}#{{ t[0] | slugify: 'raw' }}">#{{ t[0] }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </section>
 </div>
+
+<script>
+(function () {
+  var el = document.querySelector('.heatmap');
+  if (!el) return;
+  var WEEKS = 26, DAY = 864e5;
+  var posted = {};
+  (el.dataset.dates || '').split(',').forEach(function (d) { if (d) posted[d] = (posted[d] || 0) + 1; });
+  var key = function (t) { var d = new Date(t); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var start = today.getTime() - today.getDay() * DAY - (WEEKS - 1) * 7 * DAY;
+  var frag = document.createDocumentFragment(), weeksWith = [];
+  for (var w = 0; w < WEEKS; w++) {
+    var col = document.createElement('div'); col.className = 'hm-week'; var any = false;
+    for (var d = 0; d < 7; d++) {
+      var t = start + (w * 7 + d) * DAY, cell = document.createElement('i'), n = posted[key(t)] || 0;
+      if (t > today.getTime()) cell.className = 'future'; else cell.className = n ? (n > 1 ? 'lv2' : 'lv1') : 'lv0';
+      if (n) { any = true; cell.title = key(t) + ' · 글 ' + n + '편'; }
+      col.appendChild(cell);
+    }
+    weeksWith.push(any); frag.appendChild(col);
+  }
+  el.appendChild(frag);
+  var streak = 0; for (var i = weeksWith.length - 1; i >= 0 && weeksWith[i]; i--) streak++;
+  var s = document.querySelector('[data-streak]'); if (s) s.textContent = streak;
+})();
+</script>

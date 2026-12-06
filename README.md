@@ -33,3 +33,12 @@ tags: [Claude, 프로젝트]
 bundle install
 bundle exec jekyll serve
 ```
+
+## 홈 화면 내용 고치기
+
+| 파일 | 홈 화면에서 바뀌는 곳 |
+| --- | --- |
+| `_data/now.yml` | 상단 "NOW LEARNING" 카드(지금 공부 중인 주제) |
+| `_data/roadmap.yml` | "학습 로드맵" 단계와 상태(done·doing·next·planned), 관련 글 주소 |
+
+"공부 기록" 달력과 "최신 글", 전광판은 `_posts`의 글로 자동으로 채워집니다.
