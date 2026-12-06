@@ -4,33 +4,48 @@ title: AI 공부 노트
 ---
 <div class="container">
   <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 매일 조금씩, 직접 써 보고 기록합니다</p>
-    <h1 id="hero-title">AI 시대, <mark>직접 써 보는</mark><br>공부 노트</h1>
-    <p class="hero-desc">{{ site.description }}</p>
-    <ul class="hero-stats" aria-label="블로그 현황">
-      <li><strong>{{ site.posts.size }}</strong> 편의 글</li>
-      <li><strong>{{ site.categories.size }}</strong> 개 카테고리</li>
-      <li><strong>{{ site.tags.size }}</strong> 개 태그</li>
-    </ul>
+    <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+    <div class="hero-content">
+      <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>AI STUDY NOTES · SINCE 2026</p>
+      <h1 id="hero-title"><span class="hero-en">Learn AI<br>by doing.</span><span class="hero-ko">직접 써 보고 기록하는 AI 공부 노트</span></h1>
+      <p class="hero-desc">{{ site.description }}</p>
+      <ul class="hero-stats" aria-label="블로그 현황">
+        <li><strong>{{ site.posts.size }}</strong> 글</li>
+        <li><strong>{{ site.categories.size }}</strong> 카테고리</li>
+        <li><strong>{{ site.tags.size }}</strong> 태그</li>
+      </ul>
+    </div>
   </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {% for i in (1..2) %}<span>CLAUDE</span><span>✦</span><span>PROJECTS</span><span>✦</span><span>CONTEXT</span><span>✦</span><span>GITHUB</span><span>✦</span><span>PROMPTS</span><span>✦</span><span>AGENTS</span><span>✦</span>{% endfor %}
+    </div>
+  </div>
+
   <section class="latest" aria-labelledby="latest-title">
-    <h2 id="latest-title" class="section-title">최신 글</h2>
+    <div class="section-head">
+      <h2 id="latest-title">최신 글</h2>
+      <a class="section-link" href="{{ '/categories/' | relative_url }}">카테고리별로 보기 →</a>
+    </div>
     {% if site.posts.size == 0 %}<p>아직 글이 없습니다.</p>{% endif %}
     <ol class="post-grid">
       {% for post in site.posts %}
       {%- assign cat = post.categories | first -%}
       {%- capture rt -%}{% include reading-time.html content=post.content %}{%- endcapture -%}
+      {%- assign num = site.posts.size | minus: forloop.index0 -%}
       <li>
         <article class="post-card{% if forloop.first %} featured{% endif %}">
-          <p class="post-card-meta">
-            {% if cat %}<span class="chip">{{ cat }}</span>{% endif %}
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-            <span>{{ rt }}분 읽기</span>
-          </p>
-          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-          <p class="post-card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 150 }}</p>
-          <span class="read-more" aria-hidden="true">읽기 →</span>
+          <div class="post-card-cover g{{ num | modulo: 4 }}" aria-hidden="true"><span class="post-num">{% if num < 10 %}0{% endif %}{{ num }}</span></div>
+          <div class="post-card-body">
+            <p class="post-card-meta">
+              {% if cat %}<span class="chip">{{ cat }}</span>{% endif %}
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+              <span>{{ rt }}분 읽기</span>
+            </p>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <p class="post-card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</p>
+          </div>
         </article>
       </li>
       {% endfor %}
