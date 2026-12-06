@@ -4,6 +4,8 @@
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
 {% seo %}
+{% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+{% if page.url == '/' %}{% capture search_tpl %}{{ '/search/' | absolute_url }}?q={% raw %}{search_term_string}{% endraw %}{% endcapture %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ site.url | append: site.baseurl | append: '/' | jsonify }},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":{{ search_tpl | jsonify }}},"query-input":"required name=search_term_string"}}</script>{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

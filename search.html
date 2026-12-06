@@ -1,0 +1,17 @@
+---
+layout: page
+title: 검색
+permalink: /search/
+description: 블로그의 모든 글을 제목, 내용, 태그로 검색합니다.
+sitemap: false
+noindex: true
+---
+<form class="search-page-form" action="{{ '/search/' | relative_url }}" method="get" role="search">
+  <label class="sr-only" for="search-q">검색어</label>
+  <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <input id="search-q" type="search" name="q" placeholder="예: 프로젝트, 컨텍스트, GitHub" autocomplete="off" autofocus>
+</form>
+<p class="search-status" id="search-status" aria-live="polite">제목, 본문, 태그에서 찾아 드려요.</p>
+<ul class="article-list search-results" id="search-results"></ul>
+<noscript><p>검색은 자바스크립트가 켜져 있어야 동작합니다. <a href="{{ '/categories/' | relative_url }}">카테고리</a>에서 글을 찾아보세요.</p></noscript>
+<script src="{{ '/assets/js/search.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/search.json' | relative_url }}" defer></script>

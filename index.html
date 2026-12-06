@@ -2,17 +2,74 @@
 layout: default
 title: AI 공부 노트
 ---
-{%- assign featured = site.posts | first -%}
 <div class="wrap">
-  {% if featured %}
-  {%- assign fseries = site.data.roadmap | where: "id", featured.series | first -%}
-  <section class="featured" aria-label="대표 글">
-    <div class="featured-text">
-      <p class="chips">{% if fseries %}<span class="chip chip-accent">{{ fseries.title }}</span>{% endif %}{% for c in featured.categories %}<span class="chip">{{ c }}</span>{% endfor %}</p>
-      <h1><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h1>
-      <p>{{ featured.description | default: featured.excerpt | strip_html | truncate: 110 }}</p>
+  <h1 class="sr-only">{{ site.title }} · {{ site.tagline }}</h1>
+  {%- assign slides = site.posts | slice: 0, 3 -%}
+  {% if slides.size > 0 %}
+  <section class="featured" aria-roledescription="carousel" aria-label="최신 글">
+    <div class="featured-viewport">
+      <ul class="featured-track">
+        {% for featured in slides %}
+        {%- assign fseries = site.data.roadmap | where: "id", featured.series | first -%}
+        <li class="featured-slide" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ slides.size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+          <div class="featured-text">
+            <p class="chips">{% if fseries %}<span class="chip chip-accent">{{ fseries.title }}</span>{% endif %}{% for c in featured.categories %}<span class="chip">{{ c }}</span>{% endfor %}</p>
+            <h2 class="clamp-2"><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h2>
+            <p class="clamp-2">{{ featured.description | default: featured.excerpt | strip_html | strip_newlines }}</p>
+          </div>
+          <a class="featured-thumb" href="{{ featured.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include thumb.html post=featured %}</a>
+        </li>
+        {% endfor %}
+      </ul>
     </div>
-    <a class="featured-thumb" href="{{ featured.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include thumb.html post=featured %}</a>
+    {% if slides.size > 1 %}
+    <div class="featured-controls">
+      <div class="featured-dots">
+        {% for featured in slides %}<button type="button" class="featured-dot"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ forloop.index }}번째 글 보기"></button>{% endfor %}
+      </div>
+      <div class="featured-arrows">
+        <button type="button" class="featured-btn" data-dir="-1" aria-label="이전 글">&#8249;</button>
+        <button type="button" class="featured-btn" data-dir="1" aria-label="다음 글">&#8250;</button>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var root = document.currentScript.closest('.featured');
+      var track = root.querySelector('.featured-track');
+      var slides = root.querySelectorAll('.featured-slide');
+      var dots = root.querySelectorAll('.featured-dot');
+      var n = slides.length, i = 0, timer = null, paused = false;
+      function go(k) {
+        i = (k + n) % n;
+        track.style.transform = 'translateX(' + (-100 * i) + '%)';
+        slides.forEach(function (s, j) {
+          if (j === i) { s.removeAttribute('aria-hidden'); s.inert = false; }
+          else { s.setAttribute('aria-hidden', 'true'); s.inert = true; }
+        });
+        dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      }
+      function start() { stop(); if (!paused) timer = setInterval(function () { go(i + 1); }, 5000); }
+      function stop() { if (timer) clearInterval(timer); timer = null; }
+      root.querySelectorAll('.featured-btn').forEach(function (b) {
+        b.addEventListener('click', function () { go(i + Number(b.dataset.dir)); start(); });
+      });
+      dots.forEach(function (d, j) { d.addEventListener('click', function () { go(j); start(); }); });
+      root.addEventListener('mouseenter', function () { paused = true; stop(); });
+      root.addEventListener('mouseleave', function () { paused = false; start(); });
+      root.addEventListener('focusin', function () { paused = true; stop(); });
+      root.addEventListener('focusout', function () { paused = false; start(); });
+      var x0 = null;
+      root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      root.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); start(); }
+      });
+      document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+      go(0); start();
+    })();
+    </script>
+    {% endif %}
   </section>
   {% endif %}
 
@@ -27,8 +84,8 @@ title: AI 공부 노트
           <article class="article-row">
             <div class="article-text">
               <p class="chips">{% if pseries %}<span class="chip chip-accent">{{ pseries.title }}</span>{% endif %}{% for c in post.categories %}<span class="chip">{{ c }}</span>{% endfor %}</p>
-              <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-              <p>{{ post.description | default: post.excerpt | strip_html | truncate: 90 }}</p>
+              <h3 class="clamp-2"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+              <p class="clamp-2">{{ post.description | default: post.excerpt | strip_html | strip_newlines }}</p>
               <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
             </div>
             {% include thumb.html post=post %}
