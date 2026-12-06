@@ -17,11 +17,23 @@ title: AI 공부 노트
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
+  {%- assign ticker_posts = site.posts | slice: 0, 5 -%}
+  {%- if ticker_posts.size < 3 -%}{%- assign reps = 3 -%}{%- else -%}{%- assign reps = 1 -%}{%- endif -%}
+  {% if ticker_posts.size > 0 %}
+  <section class="ticker" aria-label="최신 글 알림">
     <div class="ticker-track">
-      {% for i in (1..2) %}<span>CLAUDE</span><span class="star">✦</span><span>PROJECTS</span><span class="star">✦</span><span>CONTEXT</span><span class="star">✦</span><span>GITHUB</span><span class="star">✦</span><span>PROMPTS</span><span class="star">✦</span><span>AGENTS</span><span class="star">✦</span>{% endfor %}
+      {%- for half in (1..2) -%}
+      <ul class="ticker-group"{% if half == 2 %} aria-hidden="true"{% endif %}>
+        {%- for r in (1..reps) -%}
+        {%- for p in ticker_posts -%}
+        <li{% if r > 1 %} aria-hidden="true"{% endif %}><span class="ticker-new">NEW</span><a href="{{ p.url | relative_url }}"{% if half == 2 or r > 1 %} tabindex="-1"{% endif %}>{{ p.title }}</a><span class="star" aria-hidden="true">✦</span></li>
+        {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+      {%- endfor -%}
     </div>
-  </div>
+  </section>
+  {% endif %}
 
   <section class="latest" aria-labelledby="latest-title">
     <div class="section-head">
