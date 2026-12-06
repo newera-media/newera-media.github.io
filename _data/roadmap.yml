@@ -1,11 +1,10 @@
-# 홈 화면 "AI 학습 로드맵". 방문자가 따라 배울 순서입니다.
-# 각 track의 lessons에 강의(글)를 적고, 글을 올리면 post에 주소를 넣으세요.
-# post가 비어 있으면 "곧 공개"로 표시됩니다.
+# 학습 시리즈. 홈 오른쪽 "학습 시리즈"와 /series/ 페이지에 쓰입니다.
+# 글을 시리즈에 넣으려면 글 머리말에 series: start 처럼 id를 적으세요.
+# lessons는 시리즈에서 다룰 예정 목차입니다. 글이 생기면 post에 주소를 넣으면 링크가 됩니다.
 - id: start
   level: STEP 1
   title: Claude와 친해지기
-  for: AI를 처음 써 보는 분
-  ask: AI를 처음 써 봐요
+  desc: AI를 처음 써 보는 분을 위한 기초
   lessons:
     - title: Claude로 할 수 있는 일과 요금제 고르기
     - title: 좋은 질문을 던지는 프롬프트 기본기
@@ -14,8 +13,7 @@
 - id: work
   level: STEP 2
   title: 일과 공부에 바로 쓰기
-  for: 업무·공부 시간을 줄이고 싶은 분
-  ask: 일과 공부에 바로 쓰고 싶어요
+  desc: 업무·공부 시간을 줄이는 활용법
   lessons:
     - title: 프로젝트 지침으로 매번 같은 설명 줄이기
     - title: 문서·자료 요약과 정리 자동화
@@ -24,8 +22,7 @@
 - id: build
   level: STEP 3
   title: 자동화와 개발까지
-  for: 코드와 도구까지 연결하고 싶은 분
-  ask: 자동화와 개발까지 해 보고 싶어요
+  desc: 코드와 도구까지 연결하는 심화 과정
   lessons:
     - title: 메모리와 커넥터로 Claude가 아는 정보 넓히기
     - title: Claude Code로 코드 작업 맡기기

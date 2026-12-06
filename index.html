@@ -2,73 +2,41 @@
 layout: default
 title: AI 공부 노트
 ---
-{%- assign tracks = site.data.roadmap -%}
-<section class="wrap intro" aria-labelledby="intro-title">
-  <div class="intro-orb" aria-hidden="true"></div>
-  <p class="eyebrow">AI STUDY NOTES</p>
-  <h1 id="intro-title">AI, <span class="holo-text">직접 써 보며</span><br>배우고 기록합니다.</h1>
-  <p class="intro-desc">Claude를 비롯한 AI 도구를 실제로 써 보고, 처음 배우는 사람이 따라 할 수 있게 순서대로 정리합니다.</p>
-  <a class="text-cta" href="#roadmap">로드맵부터 보기 <span aria-hidden="true">→</span></a>
-</section>
+{%- assign featured = site.posts | first -%}
+<div class="wrap">
+  {% if featured %}
+  {%- assign fseries = site.data.roadmap | where: "id", featured.series | first -%}
+  <section class="featured" aria-label="대표 글">
+    <div class="featured-text">
+      <p class="chips">{% if fseries %}<span class="chip chip-accent">{{ fseries.title }}</span>{% endif %}{% for c in featured.categories %}<span class="chip">{{ c }}</span>{% endfor %}</p>
+      <h1><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h1>
+      <p>{{ featured.description | default: featured.excerpt | strip_html | truncate: 110 }}</p>
+    </div>
+    <a class="featured-thumb" href="{{ featured.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include thumb.html post=featured %}</a>
+  </section>
+  {% endif %}
 
-{%- assign ticker_posts = site.posts | slice: 0, 5 -%}
-{%- if ticker_posts.size < 3 -%}{%- assign reps = 4 -%}{%- else -%}{%- assign reps = 2 -%}{%- endif -%}
-{% if ticker_posts.size > 0 %}
-<section class="ticker" aria-label="최신 글 알림">
-  <div class="ticker-track">
-    {%- for half in (1..2) -%}
-    <ul class="ticker-group"{% if half == 2 %} aria-hidden="true"{% endif %}>
-      {%- for r in (1..reps) -%}
-      {%- for p in ticker_posts -%}
-      <li{% if r > 1 %} aria-hidden="true"{% endif %}><span class="ticker-new">NEW</span><a href="{{ p.url | relative_url }}"{% if half == 2 or r > 1 %} tabindex="-1"{% endif %}>{{ p.title }}</a></li>
-      {%- endfor -%}
-      {%- endfor -%}
-    </ul>
-    {%- endfor -%}
-  </div>
-</section>
-{% endif %}
-
-<section class="wrap section" id="roadmap" aria-labelledby="roadmap-title">
-  <header class="section-head">
-    <h2 id="roadmap-title">AI 학습 로드맵</h2>
-    <p>처음부터 실무까지, 이 순서대로 따라오세요. 새 글이 나오면 여기에 차례로 채워집니다.</p>
-  </header>
-  <ol class="tracks">
-    {% for t in tracks %}
-    <li class="track" id="track-{{ t.id }}">
-      <p class="track-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</p>
-      <h3>{{ t.title }}</h3>
-      <p class="track-for">{{ t.for }}</p>
-      <ol class="lessons">
-        {% for l in t.lessons %}
-        <li>{% if l.post %}<a href="{{ l.post | relative_url }}">{{ l.title }}</a>{% else %}<span class="soon">{{ l.title }}<small>곧 공개</small></span>{% endif %}</li>
+  <div class="home-grid">
+    <section class="articles" aria-labelledby="all-title">
+      <h2 id="all-title" class="list-title">전체 글</h2>
+      {% if site.posts.size == 0 %}<p>아직 글이 없습니다.</p>{% endif %}
+      <ul class="article-list">
+        {% for post in site.posts %}
+        {%- assign pseries = site.data.roadmap | where: "id", post.series | first -%}
+        <li>
+          <article class="article-row">
+            <div class="article-text">
+              <p class="chips">{% if pseries %}<span class="chip chip-accent">{{ pseries.title }}</span>{% endif %}{% for c in post.categories %}<span class="chip">{{ c }}</span>{% endfor %}</p>
+              <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+              <p>{{ post.description | default: post.excerpt | strip_html | truncate: 90 }}</p>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+            </div>
+            {% include thumb.html post=post %}
+          </article>
+        </li>
         {% endfor %}
-      </ol>
-    </li>
-    {% endfor %}
-  </ol>
-  <p class="keep">로드맵은 계속 채워져요. <strong>즐겨찾기</strong>(<kbd>Ctrl</kbd>+<kbd>D</kbd>)나 <a href="{{ '/feed.xml' | relative_url }}">RSS</a>로 새 글을 받아 보세요.</p>
-</section>
-
-<section class="wrap section" id="posts" aria-labelledby="posts-title">
-  <header class="section-head">
-    <h2 id="posts-title">최근 글</h2>
-  </header>
-  {% if site.posts.size == 0 %}<p>아직 글이 없습니다.</p>{% endif %}
-  <ol class="post-list">
-    {% for post in site.posts %}
-    {%- assign cat = post.categories | first -%}
-    <li>
-      <article class="post-row">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-        <div>
-          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-          <p>{{ post.description | default: post.excerpt | strip_html | truncate: 120 }}</p>
-          {% if cat %}<span class="cat">{{ cat }}</span>{% endif %}
-        </div>
-      </article>
-    </li>
-    {% endfor %}
-  </ol>
-</section>
+      </ul>
+    </section>
+    {% include sidebar.html %}
+  </div>
+</div>

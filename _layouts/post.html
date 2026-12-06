@@ -44,25 +44,23 @@ layout: default
         {% for t in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ t | slugify: 'raw' }}" rel="tag">#{{ t }}</a></li>{% endfor %}
       </ul>
       {% endif %}
-      <p class="byline"><strong>{{ site.author.name }}</strong> · Claude를 비롯한 AI 도구를 직접 써 보며 배운 것을 기록합니다. <a href="{{ '/#roadmap' | relative_url }}">학습 로드맵 보기 →</a></p>
-    </footer>
-
-    {%- assign related = site.posts | where_exp: "p", "p.url != page.url" -%}
-    {%- if main_cat -%}{%- assign related = related | where_exp: "p", "p.categories contains main_cat" -%}{%- endif -%}
-    {% if related.size > 0 or page.previous or page.next %}
-    <nav class="more" aria-label="다른 글">
-      {% if related.size > 0 %}
-      <h2>함께 읽기</h2>
-      <ul>
-        {% for p in related limit: 3 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
-      </ul>
+      {%- assign pseries = site.data.roadmap | where: "id", page.series | first -%}
+      {% if pseries %}
+      <section class="series-box" aria-labelledby="sb-title">
+        <p class="series-level">{{ pseries.level }} 시리즈</p>
+        <h2 id="sb-title"><a href="{{ '/series/' | relative_url }}#{{ pseries.id }}">{{ pseries.title }}</a></h2>
+        <ol class="toc-list">
+          {% for l in pseries.lessons %}
+          <li{% if l.post == page.url %} aria-current="page"{% endif %}>{% if l.post and l.post != page.url %}<a href="{{ l.post | relative_url }}">{{ l.title }}</a>{% else %}<span>{{ l.title }}</span>{% if l.post == page.url %}<small>지금 읽는 글</small>{% else %}<small>준비 중</small>{% endif %}{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </section>
       {% endif %}
-      <p class="prevnext">
-        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev">← {{ page.previous.title }}</a>{% endif %}
-        {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next">{{ page.next.title }} →</a>{% endif %}
-      </p>
-    </nav>
-    {% endif %}
+      <section class="subscribe" aria-label="구독">
+        <p><strong>새 글을 놓치지 마세요.</strong> 직접 써 보고 정리한 AI 활용법을 RSS로 받아 볼 수 있어요.</p>
+        <a class="btn-sub" href="{{ '/feed.xml' | relative_url }}">구독하기</a>
+      </section>
+    </footer>
   </article>
 </div>
 <script>

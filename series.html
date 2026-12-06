@@ -1,0 +1,19 @@
+---
+layout: page
+title: 학습 시리즈
+permalink: /series/
+description: 처음 쓰는 분부터 자동화와 개발까지, 순서대로 따라 읽을 수 있게 묶었습니다. 아직 쓰지 않은 목차도 미리 공개해 두고 하나씩 채워 갑니다.
+---
+{% for s in site.data.roadmap %}
+<section class="series" id="{{ s.id }}" aria-labelledby="{{ s.id }}-title">
+  <p class="series-level">{{ s.level }}</p>
+  <h2 id="{{ s.id }}-title">{{ s.title }}</h2>
+  <p class="series-desc">{{ s.desc }}</p>
+  <ol class="toc-list">
+    {% for l in s.lessons %}
+    <li>{% if l.post %}<a href="{{ l.post | relative_url }}">{{ l.title }}</a>{% else %}<span>{{ l.title }}</span><small>준비 중</small>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+<p class="subscribe-note">새 글이 나오면 <a href="{{ '/feed.xml' | relative_url }}">RSS</a>로 받아 보거나, 이 페이지를 즐겨찾기해 두세요.</p>
