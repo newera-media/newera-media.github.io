@@ -1,0 +1,3 @@
+{%- assign rt_chars = include.content | strip_html | strip_newlines | size -%}
+{%- assign rt_min = rt_chars | divided_by: 800 | plus: 1 -%}
+{{- rt_min -}}

@@ -18,6 +18,8 @@ description: 뉴에라 미디어가 방문자의 정보를 어떻게 다루는�
 
 블로그는 GitHub, Inc.가 운영하는 **GitHub Pages**에서 서비스됩니다. 방문자가 페이지를 열 때 GitHub는 보안과 서비스 운영을 위해 IP 주소 등 접속 기록을 처리할 수 있습니다. 자세한 내용은 [GitHub 개인정보처리방침](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)을 참고해 주세요.
 
+글꼴은 공개 CDN에서 불러옵니다. 한글 글꼴(Pretendard)은 **jsDelivr**에서, 영문 글꼴(Geist, Geist Mono)은 **Google Fonts**에서 받아오며, 이 과정에서 각 사업자가 글꼴 전송을 위해 IP 주소 등 접속 기록을 처리할 수 있습니다. 자세한 내용은 [jsDelivr 개인정보처리방침](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)과 [Google 개인정보처리방침](https://policies.google.com/privacy)을 참고해 주세요.
+
 ## 3. 쿠키와 광고
 
 블로그는 운영 비용을 충당하기 위해 **Google AdSense** 광고를 게재할 수 있습니다. 광고가 게재되면 다음과 같은 일이 일어납니다.

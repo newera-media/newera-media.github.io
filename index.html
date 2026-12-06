@@ -2,22 +2,65 @@
 layout: default
 title: AI 공부 노트
 ---
-<section class="hero">
-  <h1>{{ site.title }}</h1>
-  <p>{{ site.description }}</p>
-</section>
+<div class="container">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+    <div class="hero-content">
+      <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>AI STUDY NOTES · SINCE 2026</p>
+      <h1 id="hero-title"><span class="hero-en">Learn AI<br>by doing.</span><span class="hero-ko">직접 써 보고 기록하는 AI 공부 노트</span></h1>
+      <p class="hero-desc">{{ site.description }}</p>
+      <ul class="hero-stats" aria-label="블로그 현황">
+        <li><strong>{{ site.posts.size }}</strong> 글</li>
+        <li><strong>{{ site.categories.size }}</strong> 카테고리</li>
+        <li><strong>{{ site.tags.size }}</strong> 태그</li>
+      </ul>
+    </div>
+  </section>
 
-<section class="post-list" aria-label="최근 글">
-  {% for post in site.posts %}
-  <article class="post-card">
-    <p class="post-card-meta">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-      {% for c in post.categories %}<span class="cat">{{ c }}</span>{% endfor %}
-    </p>
-    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-    <p>{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</p>
-  </article>
-  {% else %}
-  <p>아직 글이 없습니다.</p>
-  {% endfor %}
-</section>
+  {%- assign ticker_posts = site.posts | slice: 0, 5 -%}
+  {%- if ticker_posts.size < 3 -%}{%- assign reps = 3 -%}{%- else -%}{%- assign reps = 1 -%}{%- endif -%}
+  {% if ticker_posts.size > 0 %}
+  <section class="ticker" aria-label="최신 글 알림">
+    <div class="ticker-track">
+      {%- for half in (1..2) -%}
+      <ul class="ticker-group"{% if half == 2 %} aria-hidden="true"{% endif %}>
+        {%- for r in (1..reps) -%}
+        {%- for p in ticker_posts -%}
+        <li{% if r > 1 %} aria-hidden="true"{% endif %}><span class="ticker-new">NEW</span><a href="{{ p.url | relative_url }}"{% if half == 2 or r > 1 %} tabindex="-1"{% endif %}>{{ p.title }}</a><span class="star" aria-hidden="true">✦</span></li>
+        {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+      {%- endfor -%}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="latest" aria-labelledby="latest-title">
+    <div class="section-head">
+      <h2 id="latest-title">최신 글</h2>
+      <a class="section-link" href="{{ '/categories/' | relative_url }}">카테고리별로 보기 →</a>
+    </div>
+    {% if site.posts.size == 0 %}<p>아직 글이 없습니다.</p>{% endif %}
+    <ol class="post-grid">
+      {% for post in site.posts %}
+      {%- assign cat = post.categories | first -%}
+      {%- capture rt -%}{% include reading-time.html content=post.content %}{%- endcapture -%}
+      {%- assign num = site.posts.size | minus: forloop.index0 -%}
+      <li>
+        <article class="post-card{% if forloop.first %} featured{% endif %}">
+          <div class="post-card-cover g{{ num | modulo: 4 }}" aria-hidden="true"><span class="post-num">{% if num < 10 %}0{% endif %}{{ num }}</span></div>
+          <div class="post-card-body">
+            <p class="post-card-meta">
+              {% if cat %}<span class="chip">{{ cat }}</span>{% endif %}
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+              <span>{{ rt }}분 읽기</span>
+            </p>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <p class="post-card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</p>
+          </div>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
